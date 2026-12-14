@@ -19,7 +19,8 @@ export const now = {
   updated: 'December 2026',
   items: [
     'First semester of the M.Sc. in Human-Computer Interaction at the University of Siegen.',
-    'Robotics seminar: building a fairy-tale storyteller for the Pepper social robot.',
-    'Studying Japanese alongside my degree.',
+    'Robotics seminar: building a fairy-tale storyteller for the Pepper social robot, for an elderly care-home setting.',
+    '3D prototyping seminar: designing in Autodesk Fusion and starting to explore AI-assisted design.',
+    'Studying Japanese alongside my degree, with Nihongo path, a spaced-repetition app I built for it.',
   ],
 };
