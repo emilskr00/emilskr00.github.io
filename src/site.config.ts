@@ -20,6 +20,6 @@ export const now = {
   items: [
     'First semester of the M.Sc. in Human-Computer Interaction at the University of Siegen.',
     'Robotics seminar: building a fairy-tale storyteller for the Pepper social robot.',
-    'Improving my German, one Siegen winter at a time.',
+    'Studying Japanese alongside my degree.',
   ],
 };
