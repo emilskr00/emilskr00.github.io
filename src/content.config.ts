@@ -14,6 +14,7 @@ const projects = defineCollection({
       context: z.string().optional(), // e.g. "Robotics seminar, University of Siegen"
       team: z.string().optional(),
       duration: z.string().optional(),
+      repo: z.string().url().optional(), // link to the code on GitHub
       methods: z.array(z.string()).default([]),
       tags: z.array(z.string()).default([]),
       cover: image().optional(),
