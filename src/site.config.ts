@@ -9,7 +9,7 @@ export const site = {
   email: 'emil.kristiansen@student.uni-siegen.de',
   // Fill these in to show them in the footer and on the About page. Leave empty to hide.
   links: {
-    github: '',
+    github: 'https://github.com/emilskr00',
     linkedin: '',
   },
 };
