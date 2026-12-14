@@ -1,0 +1,325 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../site.config';
+
+const education = [
+  {
+    period: 'Oct 2026 – present',
+    title: 'M.Sc. Human-Computer Interaction',
+    place: 'University of Siegen, Germany',
+    current: true,
+  },
+  {
+    period: 'Feb 2026',
+    title: 'Bachelor of Computing, Computer Science',
+    place: 'University of Guelph, Canada',
+    detail: 'Highlights: User Interface Design (100%), Web Design & Development (99%), Software for Legacy Systems (97%).',
+  },
+  {
+    period: 'Oct 2025',
+    title: 'B.A. Honours Psychology, with Distinction',
+    place: 'University of Guelph, Canada',
+    detail:
+      'Highlights: Statistical Analysis in Psychology (91%), Cognitive Psychology (83%). Capstone research on problematic social media use and attention-related patterns in adolescents.',
+  },
+];
+
+const experience = [
+  {
+    period: '2022 – Apr 2026',
+    title: 'Staff Member',
+    place: 'University of Guelph Fitness Centre',
+    detail: 'Facility operations and front-line service for the university community, alongside a dual-degree workload.',
+  },
+  {
+    period: '2018 – 2026 (seasonal)',
+    title: 'Customer Sales Representative',
+    place: 'COOP Obs Bygg, Sarpsborg, Norway',
+    detail: 'Technical product advice, high-volume sales, customer support by phone and email, supplier logistics.',
+  },
+  {
+    period: 'Aug – Sep 2022',
+    title: 'Orientation Volunteer',
+    place: 'Start International, University of Guelph',
+    detail: 'Mentored incoming international students through their academic and cultural transition.',
+  },
+];
+
+const skills = [
+  {
+    group: 'Research & analysis',
+    items: ['Cognitive psychology', 'Statistical analysis', 'R', 'Data analysis'],
+  },
+  {
+    group: 'Design',
+    items: ['UI/UX design', 'Web design & development'],
+  },
+  {
+    group: 'Programming',
+    items: ['Python', 'JavaScript', 'Java', 'C'],
+  },
+];
+
+const languages = [
+  { name: 'Norwegian', level: 'Native', value: 5 },
+  { name: 'English', level: 'Fluent (IELTS 8.5)', value: 5 },
+  { name: 'Swedish & Danish', level: 'Good comprehension', value: 3 },
+  { name: 'German', level: 'Basic, improving', value: 2 },
+  { name: 'Japanese', level: 'Beginner, self-study', value: 1 },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="About Emil Kristiansen: psychology and computer science graduate, now studying Human-Computer Interaction in Siegen."
+>
+  <section class="section">
+    <div class="container intro">
+      <div>
+        <p class="eyebrow">About</p>
+        <h1>From the mind <span class="grad-text">to the machine.</span></h1>
+      </div>
+      <div class="bio">
+        <p class="lede">
+          I’m from Norway and spent the last several years at the University of Guelph in Canada, where I
+          completed two degrees: an Honours B.A. in Psychology and a Bachelor of Computing in Computer Science.
+        </p>
+        <p>
+          Psychology taught me how people perceive, pay attention and make decisions, and how to measure it
+          carefully. Computer science taught me how to build. Human-Computer Interaction is where the two meet,
+          so in 2026 I moved to Siegen to start an M.Sc. in HCI.
+        </p>
+        <p>
+          I’m especially interested in socio-technical design and ethical AI: technology that fits into
+          people’s lives rather than the other way around. Years of customer-facing work have also given me
+          plenty of practice in the most underrated research skill, which is listening.
+        </p>
+        <p>
+          Outside of study you’ll find me playing volleyball or soccer, or travelling somewhere new.
+        </p>
+        <p><a class="btn" href={`mailto:${site.email}`}>Get in touch</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="edu-title">
+    <div class="container two-col">
+      <div>
+        <h2 id="edu-title">Education</h2>
+        <ol class="timeline">
+          {
+            education.map((e) => (
+              <li class:list={['reveal', { current: e.current }]}>
+                <p class="period">{e.period}</p>
+                <h3>{e.title}</h3>
+                <p class="place">{e.place}</p>
+                {e.detail && <p class="detail">{e.detail}</p>}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div>
+        <h2>Experience</h2>
+        <ol class="timeline">
+          {
+            experience.map((e) => (
+              <li class="reveal">
+                <p class="period">{e.period}</p>
+                <h3>{e.title}</h3>
+                <p class="place">{e.place}</p>
+                <p class="detail">{e.detail}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="skills-title">
+    <div class="container two-col">
+      <div>
+        <h2 id="skills-title">Skills</h2>
+        <div class="skill-groups">
+          {
+            skills.map((s) => (
+              <div class="card reveal">
+                <h3>{s.group}</h3>
+                <ul class="tags">
+                  {s.items.map((item) => (
+                    <li class="tag">{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div>
+        <h2>Languages</h2>
+        <ul class="languages">
+          {
+            languages.map((l) => (
+              <li class="reveal">
+                <div class="lang-row">
+                  <span>{l.name}</span>
+                  <span class="lang-level">{l.level}</span>
+                </div>
+                <div class="meter" aria-hidden="true">
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <span class:list={{ on: i < l.value }} />
+                  ))}
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 3rem;
+  }
+
+  .intro h1 {
+    font-size: clamp(2.3rem, 5vw, 3.6rem);
+  }
+
+  .bio p:not(.lede) {
+    color: var(--muted);
+  }
+
+  .bio .lede {
+    color: var(--text);
+  }
+
+  .alt {
+    background: var(--bg-elev);
+    border-block: 1px solid var(--border);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem;
+  }
+
+  @media (max-width: 820px) {
+    .intro,
+    .two-col {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0 0 0 1.6rem;
+    border-left: 1px solid var(--border-strong);
+  }
+
+  .timeline li {
+    position: relative;
+    padding-bottom: 2.2rem;
+  }
+
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: calc(-1.6rem - 5px);
+    top: 0.4rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--violet);
+  }
+
+  .timeline li.current::before {
+    background: var(--teal);
+    border-color: var(--teal);
+    box-shadow: 0 0 0 5px rgba(94, 234, 212, 0.18);
+  }
+
+  .timeline h3 {
+    margin-bottom: 0.15rem;
+    font-size: 1.12rem;
+  }
+
+  .period {
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    color: var(--teal);
+    margin-bottom: 0.3rem;
+  }
+
+  .place {
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .detail {
+    color: var(--faint);
+    font-size: 0.94rem;
+    margin: 0;
+  }
+
+  .skill-groups {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .skill-groups h3 {
+    font-size: 1rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .languages {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+  }
+
+  .languages li {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lang-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .lang-level {
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: right;
+  }
+
+  .meter {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+  }
+
+  .meter span {
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .meter span.on {
+    background: var(--grad);
+    background-size: 500% 100%;
+  }
+</style>

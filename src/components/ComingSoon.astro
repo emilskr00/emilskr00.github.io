@@ -1,0 +1,52 @@
+---
+// Shown on the projects list while there are no published projects yet.
+---
+
+<div class="card coming-soon reveal">
+  <div class="pulse" aria-hidden="true"></div>
+  <div>
+    <p class="eyebrow">First case study · in progress</p>
+    <h3>A fairy-tale storyteller for the Pepper robot</h3>
+    <p>
+      My first project here comes from the Robotics seminar at the University of Siegen. I'll publish
+      the full case study, covering the process, design decisions and what I learned, once the seminar
+      wraps up.
+    </p>
+  </div>
+</div>
+
+<style>
+  .coming-soon {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 2rem;
+    border-style: dashed;
+  }
+
+  .coming-soon p:last-child {
+    color: var(--muted);
+    margin: 0;
+    max-width: 60ch;
+  }
+
+  .pulse {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    margin-top: 0.35rem;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.6);
+    animation: pulse 2.2s infinite;
+  }
+
+  @keyframes pulse {
+    70% {
+      box-shadow: 0 0 0 14px rgba(94, 234, 212, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(94, 234, 212, 0);
+    }
+  }
+</style>

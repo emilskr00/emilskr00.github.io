@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ComingSoon from '../../components/ComingSoon.astro';
+import { getPublishedProjects } from '../../lib/projects';
+
+const projects = await getPublishedProjects();
+const allTags = [...new Set(projects.flatMap((p) => p.data.tags))].sort();
+---
+
+<BaseLayout
+  title="Projects"
+  description="HCI projects and case studies by Emil Kristiansen: research, design and evaluation."
+>
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Work</p>
+      <h1>Projects</h1>
+      <p class="lede">
+        Case studies from my M.Sc. in Human-Computer Interaction, covering research, design, prototyping and
+        evaluation.
+      </p>
+
+      {
+        allTags.length > 1 && (
+          <div class="filters" role="group" aria-label="Filter projects by topic">
+            <button type="button" class="filter" data-filter="" aria-pressed="true">
+              All
+            </button>
+            {allTags.map((tag) => (
+              <button type="button" class="filter" data-filter={tag} aria-pressed="false">
+                {tag}
+              </button>
+            ))}
+          </div>
+        )
+      }
+
+      <div class="project-grid">
+        {
+          projects.length > 0 ? (
+            projects.map((project) => (
+              <div data-tags={project.data.tags.join('|')}>
+                <ProjectCard project={project} />
+              </div>
+            ))
+          ) : (
+            <ComingSoon />
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const items = document.querySelectorAll<HTMLElement>('[data-tags]');
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const tag = button.dataset.filter ?? '';
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      items.forEach((item) => {
+        item.hidden = tag !== '' && !(item.dataset.tags ?? '').split('|').includes(tag);
+      });
+    }),
+  );
+</script>
+
+<style>
+  .lede {
+    margin-bottom: 2.5rem;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .filter {
+    font: inherit;
+    font-size: 0.88rem;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter:hover {
+    color: var(--text);
+  }
+
+  .filter[aria-pressed='true'] {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    gap: 1.4rem;
+  }
+
+  .project-grid > div {
+    display: flex;
+  }
+
+  .project-grid > div > :global(*) {
+    flex: 1;
+  }
+</style>

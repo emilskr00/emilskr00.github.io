@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { formatMonth } from '../lib/projects';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, date, tags, cover, coverAlt, status, context, draft } = project.data;
+---
+
+<article class="card project-card reveal">
+  <div class="cover">
+    {
+      cover ? (
+        <Image src={cover} alt={coverAlt ?? ''} widths={[480, 800]} sizes="(max-width: 700px) 100vw, 540px" />
+      ) : (
+        <div class="cover-placeholder" aria-hidden="true" />
+      )
+    }
+    {status === 'in-progress' && <span class="badge">In progress</span>}
+    {draft && <span class="badge draft">Draft (only visible locally)</span>}
+  </div>
+  <div class="body">
+    <p class="meta">{context ? `${context} · ` : ''}{formatMonth(date)}</p>
+    <h3>
+      <a href={`/projects/${project.id}/`} class="stretched">{title}</a>
+    </h3>
+    <p class="summary">{summary}</p>
+    {
+      tags.length > 0 && (
+        <ul class="tags">
+          {tags.map((tag) => (
+            <li class="tag">{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .project-card {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .cover {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .cover :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .project-card:hover .cover :global(img) {
+    transform: scale(1.03);
+  }
+
+  .cover-placeholder {
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(circle at 25% 30%, rgba(167, 139, 250, 0.35), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(94, 234, 212, 0.25), transparent 55%),
+      var(--bg-elev);
+  }
+
+  .badge {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(10, 11, 16, 0.75);
+    border: 1px solid var(--border-strong);
+    color: var(--teal);
+  }
+
+  .badge.draft {
+    left: auto;
+    right: 0.9rem;
+    color: #fbbf24;
+  }
+
+  .body {
+    padding: 1.5rem 1.6rem 1.7rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .meta {
+    font-size: 0.82rem;
+    color: var(--faint);
+    margin-bottom: 0.4rem;
+  }
+
+  h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  .stretched {
+    text-decoration: none;
+  }
+
+  /* Make the whole card clickable while keeping one link for screen readers. */
+  .stretched::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .summary {
+    color: var(--muted);
+    font-size: 0.98rem;
+    flex: 1;
+  }
+</style>

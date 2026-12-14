@@ -1,0 +1,123 @@
+---
+// A grid of dots that bends away from the pointer and lights up around it.
+// Drifts on its own when nobody is interacting; static if the user prefers reduced motion.
+---
+
+<canvas class="field" data-field aria-hidden="true"></canvas>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-field]');
+  const ctx = canvas?.getContext('2d');
+
+  if (canvas && ctx) {
+    const host = canvas.parentElement as HTMLElement;
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const GAP = 30;
+    const RADIUS = 190;
+
+    let width = 0;
+    let height = 0;
+    let dots: { x: number; y: number }[] = [];
+    let running = false;
+    let frame = 0;
+
+    const pointer = { x: 0, y: 0, active: false };
+    const focus = { x: 0, y: 0 };
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dots = [];
+      for (let y = GAP / 2; y < height; y += GAP) {
+        for (let x = GAP / 2; x < width; x += GAP) dots.push({ x, y });
+      }
+      if (!pointer.active) {
+        focus.x = width * 0.72;
+        focus.y = height * 0.45;
+      }
+    };
+
+    const draw = (t: number) => {
+      // Ease the focus point toward the pointer, or along a slow idle path.
+      const target = pointer.active
+        ? pointer
+        : {
+            x: width * (0.65 + 0.22 * Math.cos(t * 0.00035)),
+            y: height * (0.45 + 0.28 * Math.sin(t * 0.0006)),
+          };
+      const ease = pointer.active ? 0.14 : 0.03;
+      focus.x += (target.x - focus.x) * ease;
+      focus.y += (target.y - focus.y) * ease;
+
+      ctx.clearRect(0, 0, width, height);
+      for (const d of dots) {
+        const dx = d.x - focus.x;
+        const dy = d.y - focus.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const f = Math.max(0, 1 - dist / RADIUS);
+        const strength = f * f;
+        const push = strength * 16;
+        const x = d.x + (dx / dist) * push;
+        const y = d.y + (dy / dist) * push;
+        const hue = 262 - (d.x / width) * 90; // violet → teal across the screen
+        const alpha = 0.13 + strength * 0.85;
+        ctx.fillStyle = `hsla(${hue}, 90%, 72%, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(x, y, 1.1 + strength * 2.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    const loop = (t: number) => {
+      draw(t);
+      frame = requestAnimationFrame(loop);
+    };
+
+    const start = () => {
+      if (running || reduceMotion) return;
+      running = true;
+      frame = requestAnimationFrame(loop);
+    };
+
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(frame);
+    };
+
+    host.addEventListener('pointermove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+      pointer.active = true;
+    });
+    host.addEventListener('pointerleave', () => (pointer.active = false));
+
+    new ResizeObserver(() => {
+      resize();
+      if (reduceMotion) draw(0);
+    }).observe(canvas);
+
+    // Only animate while the hero is on screen.
+    new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop())).observe(canvas);
+
+    resize();
+    draw(0);
+  }
+</script>
+
+<style>
+  .field {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse 85% 80% at 60% 45%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 80% at 60% 45%, #000 35%, transparent 100%);
+  }
+</style>

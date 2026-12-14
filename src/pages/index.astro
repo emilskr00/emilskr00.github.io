@@ -1,0 +1,248 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InteractiveField from '../components/InteractiveField.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ComingSoon from '../components/ComingSoon.astro';
+import { getPublishedProjects } from '../lib/projects';
+import { site, now } from '../site.config';
+
+const projects = (await getPublishedProjects()).slice(0, 2);
+
+const focusAreas = [
+  {
+    icon: '◎',
+    title: 'People & perception',
+    text: 'A psychology background in cognition, attention and statistics. I start from how people actually think and behave.',
+  },
+  {
+    icon: '▢',
+    title: 'Interface design',
+    text: 'UI design and web development from my CS degree: turning research insights into interfaces people can use.',
+  },
+  {
+    icon: '◈',
+    title: 'Human-robot interaction',
+    text: 'Currently exploring how social robots can tell stories and hold attention, starting with Pepper.',
+  },
+  {
+    icon: '⬡',
+    title: 'Responsible technology',
+    text: 'Ethical AI and socio-technical design: who technology serves, and who it leaves out.',
+  },
+];
+---
+
+<BaseLayout>
+  <section class="hero">
+    <InteractiveField />
+    <div class="container hero-inner">
+      <p class="eyebrow">{site.tagline}</p>
+      <h1>
+        Designing technology around <span class="grad-text">how people actually think.</span>
+      </h1>
+      <p class="lede">
+        I’m Emil, an HCI student from Norway with degrees in both psychology and computer science. I work
+        where human behaviour meets interface design, from screens to social robots.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="/projects/">See my work <span aria-hidden="true">→</span></a>
+        <a class="btn" href="/about/">About me</a>
+      </div>
+    </div>
+    <p class="hint" aria-hidden="true">Move your cursor across the field</p>
+  </section>
+
+  <section class="section" aria-labelledby="focus-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">What I care about</p>
+          <h2 id="focus-title">Focus areas</h2>
+        </div>
+      </div>
+      <div class="focus-grid">
+        {
+          focusAreas.map((area) => (
+            <div class="card focus reveal">
+              <span class="focus-icon" aria-hidden="true">{area.icon}</span>
+              <h3>{area.title}</h3>
+              <p>{area.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section work" aria-labelledby="work-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2 id="work-title">Projects</h2>
+        </div>
+        {projects.length > 0 && <a class="link-arrow" href="/projects/">All projects →</a>}
+      </div>
+      {
+        projects.length > 0 ? (
+          <div class="project-grid">
+            {projects.map((project) => (
+              <ProjectCard project={project} />
+            ))}
+          </div>
+        ) : (
+          <ComingSoon />
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="now-title">
+    <div class="container now">
+      <div>
+        <p class="eyebrow">Now</p>
+        <h2 id="now-title">What I’m doing</h2>
+        <p class="updated">Updated {now.updated}</p>
+      </div>
+      <ol class="now-list">
+        {
+          now.items.map((item) => (
+            <li class="reveal">{item}</li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: min(88vh, 820px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 140px;
+    background: linear-gradient(transparent, var(--bg));
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    padding-block: 6rem;
+  }
+
+  .hero h1 {
+    max-width: 16ch;
+  }
+
+  .cta {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-top: 2.2rem;
+  }
+
+  .hint {
+    position: absolute;
+    bottom: 1.6rem;
+    right: 2rem;
+    z-index: 1;
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--faint);
+    letter-spacing: 0.04em;
+  }
+
+  @media (hover: none), (prefers-reduced-motion: reduce) {
+    .hint {
+      display: none;
+    }
+  }
+
+  .focus-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.1rem;
+  }
+
+  .focus p {
+    color: var(--muted);
+    font-size: 0.97rem;
+    margin: 0;
+  }
+
+  .focus-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 1.2rem;
+    border-radius: 12px;
+    font-size: 1.3rem;
+    color: var(--violet);
+    background: rgba(167, 139, 250, 0.1);
+    border: 1px solid rgba(167, 139, 250, 0.22);
+  }
+
+  .work {
+    background: var(--bg-elev);
+    border-block: 1px solid var(--border);
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 1.4rem;
+  }
+
+  .now {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 3rem;
+  }
+
+  @media (max-width: 760px) {
+    .now {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+
+  .updated {
+    color: var(--faint);
+    font-size: 0.88rem;
+  }
+
+  .now-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: now;
+  }
+
+  .now-list li {
+    counter-increment: now;
+    display: flex;
+    gap: 1.2rem;
+    padding: 1.3rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.1rem;
+  }
+
+  .now-list li::before {
+    content: counter(now, decimal-leading-zero);
+    font-family: var(--font-display);
+    color: var(--teal);
+    font-size: 0.9rem;
+    padding-top: 0.2rem;
+  }
+</style>
