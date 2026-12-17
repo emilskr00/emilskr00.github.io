@@ -33,7 +33,11 @@ code:
   pace can follow the residents rather than a fixed script.
 
 The runner can check a story file without a robot, rehearse on Choregraphe's virtual robot, and start from
-any section of the story.
+any section of the story. The check catches mistakes such as a misspelled movement or eye colour, with the
+line number, before a session rather than in front of the residents.
+
+Pepper speaks German, but the code, comments and facilitator notes are in English and documented step by
+step, so the code is easy to follow and to build on.
 
 ## Design considerations
 
